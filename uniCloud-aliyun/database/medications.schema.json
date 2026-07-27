@@ -1,0 +1,70 @@
+{
+  "bsonType": "object",
+  "description": "药品表：药名、剂量、每日服用时段等",
+  "required": ["name"],
+  "permission": {
+    "//": "⚠️ 首版为方便在开发者工具直接跑通，权限设为公开。上线前请接入 uni-id 登录，并把权限改为 'doc.user_id == auth.uid'（见 README 安全说明）",
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "description": "创建者 uid（接入 uni-id 后自动写入，用于数据隔离）",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "name": {
+      "bsonType": "string",
+      "title": "药品名称",
+      "minLength": 1,
+      "errorMessage": {
+        "required": "请填写药品名称",
+        "minLength": "药品名称不能为空"
+      }
+    },
+    "dosage": {
+      "bsonType": "string",
+      "title": "单次剂量",
+      "description": "如 1、0.5、2"
+    },
+    "unit": {
+      "bsonType": "string",
+      "title": "剂量单位",
+      "description": "如 片、粒、mg、ml"
+    },
+    "times": {
+      "bsonType": "array",
+      "title": "每日服用时段",
+      "description": "HH:mm 字符串数组，如 [\"08:00\",\"20:00\"]"
+    },
+    "timing": {
+      "bsonType": "string",
+      "title": "服用时机",
+      "description": "饭前 / 饭后 / 随餐 / 睡前 / 空腹"
+    },
+    "remark": {
+      "bsonType": "string",
+      "title": "备注"
+    },
+    "active": {
+      "bsonType": "bool",
+      "title": "是否启用",
+      "description": "停用后不再出现在今日打卡列表",
+      "defaultValue": true
+    },
+    "create_date": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    }
+  }
+}

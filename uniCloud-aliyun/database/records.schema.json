@@ -1,0 +1,64 @@
+{
+  "bsonType": "object",
+  "description": "服药打卡记录表",
+  "required": ["med_id", "date", "slot"],
+  "permission": {
+    "//": "⚠️ 首版权限公开，便于开发者工具直接跑通。上线前请接入 uni-id 登录并改为 'doc.user_id == auth.uid'（见 README 安全说明）",
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "description": "创建者 uid",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "med_id": {
+      "bsonType": "string",
+      "title": "关联药品ID"
+    },
+    "med_name": {
+      "bsonType": "string",
+      "title": "药品名称快照",
+      "description": "冗余存一份，药品被删除后记录仍可读"
+    },
+    "dosage": {
+      "bsonType": "string",
+      "title": "剂量快照"
+    },
+    "unit": {
+      "bsonType": "string",
+      "title": "单位快照"
+    },
+    "date": {
+      "bsonType": "string",
+      "title": "打卡日期",
+      "description": "YYYY-MM-DD，便于按天查询"
+    },
+    "slot": {
+      "bsonType": "string",
+      "title": "对应时段",
+      "description": "HH:mm，标识当天哪一次服药"
+    },
+    "status": {
+      "bsonType": "string",
+      "title": "状态",
+      "description": "taken=已服 skipped=跳过",
+      "defaultValue": "taken"
+    },
+    "taken_at": {
+      "bsonType": "timestamp",
+      "title": "打卡时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    }
+  }
+}
